@@ -30,6 +30,7 @@ export interface ProjectItem {
     vi: string;
   };
   repoUrl?: string;
+  demoUrl?: string;
   benchmarks?: {
     label: string;
     value: string;
@@ -167,6 +168,7 @@ export const UI_TEXT = {
       modalHighlights: "Key Contributions & Architecture",
       modalStack: "Technology Stack",
       viewSource: "Source Code",
+      liveDemo: "Live Demo",
       close: "Close",
     },
     experience: {
@@ -230,6 +232,7 @@ export const UI_TEXT = {
       modalHighlights: "Đóng góp chính & Kiến trúc",
       modalStack: "Công nghệ sử dụng",
       viewSource: "Mã nguồn",
+      liveDemo: "Xem Demo Live",
       close: "Đóng",
     },
     experience: {
@@ -288,10 +291,10 @@ export const PROJECTS: ProjectItem[] = [
         "Kiểm chứng độc lập đạt 38/38 pytest pass (0 warnings), bộ đánh giá RAG 15 ca đạt 100% Recall@3, Citation Accuracy & Refusal Rate cùng Docker Compose hoàn chỉnh.",
       ],
     },
-    tech: ["Python", "FastAPI", "Next.js", "RAG", "SQLite", "HMAC Auth", "Docker", "pytest"],
+    tech: ["Python", "FastAPI", "Next.js", "RAG", "SQLite", "Ollama", "HMAC Auth", "Docker", "pytest"],
     metric: {
-      en: "38/38 Pytest · Recall@3 100% · Citation 100%",
-      vi: "38/38 Pytest · Recall@3 100% · Citation 100%",
+      en: "44/44 Pytest · Recall@3 100% · Live X-Ray Demo",
+      vi: "44/44 Pytest · Recall@3 100% · Live X-Ray Demo",
     },
     period: "12/2026 · Featured Case Study",
     role: {
@@ -299,8 +302,9 @@ export const PROJECTS: ProjectItem[] = [
       vi: "Kỹ sư Fullstack & Applied AI",
     },
     repoUrl: "https://github.com/Thanh410/ai-support-agent-rag",
+    demoUrl: "https://ai-support-agent-rag.vercel.app",
     benchmarks: [
-      { label: "Pytest", value: "38/38 PASS" },
+      { label: "Pytest", value: "44/44 PASS" },
       { label: "Recall@3", value: "100%" },
       { label: "Citation", value: "100%" },
       { label: "Refusal", value: "100%" },

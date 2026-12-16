@@ -487,6 +487,18 @@ export function PortfolioClient() {
                       {project.metric[locale]}
                     </span>
                     <div className="flex items-center gap-3">
+                      {project.demoUrl && (
+                        <a
+                          href={project.demoUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={(e) => e.stopPropagation()}
+                          className="inline-flex items-center gap-1 rounded-md bg-blue-600 px-2.5 py-1 font-semibold text-white transition-colors hover:bg-blue-700"
+                        >
+                          <span>{t.projects.liveDemo}</span>
+                          <ExternalLink className="h-3 w-3" />
+                        </a>
+                      )}
                       {project.repoUrl && (
                         <a
                           href={project.repoUrl}
@@ -888,18 +900,31 @@ export function PortfolioClient() {
                 </div>
               </div>
 
-              {selectedProject.repoUrl && (
-                <a
-                  href={selectedProject.repoUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-xl bg-slate-900 px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-blue-600"
-                >
-                  <GitHubIcon className="h-3.5 w-3.5" />
-                  <span>{t.projects.viewSource}</span>
-                  <ExternalLink className="h-3.5 w-3.5" />
-                </a>
-              )}
+              <div className="flex flex-wrap items-center gap-2.5">
+                {selectedProject.demoUrl && (
+                  <a
+                    href={selectedProject.demoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-blue-700"
+                  >
+                    <span>{t.projects.liveDemo}</span>
+                    <ExternalLink className="h-3.5 w-3.5" />
+                  </a>
+                )}
+                {selectedProject.repoUrl && (
+                  <a
+                    href={selectedProject.repoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-xl bg-slate-900 px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-slate-800"
+                  >
+                    <GitHubIcon className="h-3.5 w-3.5" />
+                    <span>{t.projects.viewSource}</span>
+                    <ExternalLink className="h-3.5 w-3.5" />
+                  </a>
+                )}
+              </div>
             </div>
           </div>
         </div>
