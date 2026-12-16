@@ -29,6 +29,11 @@ export interface ProjectItem {
     en: string;
     vi: string;
   };
+  repoUrl?: string;
+  benchmarks?: {
+    label: string;
+    value: string;
+  }[];
 }
 
 export interface ExperienceItem {
@@ -161,6 +166,7 @@ export const UI_TEXT = {
       modalPeriod: "Timeline",
       modalHighlights: "Key Contributions & Architecture",
       modalStack: "Technology Stack",
+      viewSource: "Source Code",
       close: "Close",
     },
     experience: {
@@ -223,6 +229,7 @@ export const UI_TEXT = {
       modalPeriod: "Thời gian",
       modalHighlights: "Đóng góp chính & Kiến trúc",
       modalStack: "Công nghệ sử dụng",
+      viewSource: "Mã nguồn",
       close: "Đóng",
     },
     experience: {
@@ -254,6 +261,51 @@ export const UI_TEXT = {
 } as const;
 
 export const PROJECTS: ProjectItem[] = [
+  {
+    id: "ai-support-agent-rag",
+    category: "automation",
+    badge: {
+      en: "AI Agent & RAG · Open Source",
+      vi: "AI Agent & RAG · Mã nguồn mở",
+    },
+    badgeColor: "indigo",
+    title: "AI Customer Support Agent & RAG Knowledge Base",
+    summary: {
+      en: "Production-grade FastAPI & Next.js support platform combining schema-validated Tool Calling, multi-turn sessions, human handoff, and grounded RAG citations with automated Recall@3 evaluation.",
+      vi: "Nền tảng hỗ trợ khách hàng FastAPI & Next.js kết hợp Tool Calling theo schema, hội thoại đa lượt theo session, chuyển nhân viên (human handoff) và RAG trích dẫn nguồn kèm đánh giá Recall@3 tự động.",
+    },
+    details: {
+      en: [
+        "Built a hybrid FastAPI backend with schema-validated Tool Calling (order lookup, knowledge search, human escalation), multi-turn SQLite session isolation, and structured request/tool observability logs.",
+        "Implemented grounded RAG document ingestion (.md, .txt, .pdf) with streaming 10MB upload guards (HTTP 413), overlapping chunk citations, and strict out-of-scope refusal when evidence is insufficient.",
+        "Hardened security with server-issued HMAC-SHA256 signed Bearer principal tokens (anti-spoofing), fail-closed production secret enforcement, and sanitized client error codes.",
+        "Verified with 38/38 automated pytest tests (0 warnings), a 15-case regression-gated RAG eval suite (100% Recall@3, Citation Accuracy & Refusal Rate), and multi-stage Docker Compose deployment.",
+      ],
+      vi: [
+        "Xây dựng backend FastAPI tích hợp Tool Calling có Pydantic schema (tra cứu đơn hàng, tìm tài liệu, chuyển nhân viên), quản lý hội thoại đa lượt trên SQLite và structured logging theo từng request/session.",
+        "Triển khai pipeline RAG upload tài liệu (.md, .txt, .pdf) với cơ chế đọc streaming giới hạn 10MB (HTTP 413), trích dẫn đoạn nguồn chính xác và từ chối trả lời khi thiếu bằng chứng.",
+        "Tăng cường bảo mật với Server-issued HMAC-SHA256 Signed Bearer Token chống giả mạo danh tính, kiểm tra secret chặt (fail-closed) và ẩn chi tiết lỗi nội bộ khỏi response.",
+        "Kiểm chứng độc lập đạt 38/38 pytest pass (0 warnings), bộ đánh giá RAG 15 ca đạt 100% Recall@3, Citation Accuracy & Refusal Rate cùng Docker Compose hoàn chỉnh.",
+      ],
+    },
+    tech: ["Python", "FastAPI", "Next.js", "RAG", "SQLite", "HMAC Auth", "Docker", "pytest"],
+    metric: {
+      en: "38/38 Pytest · Recall@3 100% · Citation 100%",
+      vi: "38/38 Pytest · Recall@3 100% · Citation 100%",
+    },
+    period: "12/2026 · Featured Case Study",
+    role: {
+      en: "Fullstack & Applied AI Engineer",
+      vi: "Kỹ sư Fullstack & Applied AI",
+    },
+    repoUrl: "https://github.com/Thanh410/ai-support-agent-rag",
+    benchmarks: [
+      { label: "Pytest", value: "38/38 PASS" },
+      { label: "Recall@3", value: "100%" },
+      { label: "Citation", value: "100%" },
+      { label: "Refusal", value: "100%" },
+    ],
+  },
   {
     id: "box-genfarmer-maxcase",
     category: "automation",
@@ -555,10 +607,10 @@ export const SKILL_GROUPS: SkillGroup[] = [
     items: [
       "Node.js",
       "NestJS",
+      "Python / FastAPI",
       "ExpressJS",
       "ASP.NET Core (C#)",
-      "RESTful APIs",
-      "JWT / OAuth / Zalo OAuth",
+      "RESTful APIs & HMAC/JWT Auth",
     ],
   },
   {
