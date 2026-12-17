@@ -11,8 +11,10 @@ import {
   Download,
   ExternalLink,
   FileText,
+  Globe,
   GraduationCap,
   Layers,
+  Lock,
   Mail,
   MapPin,
   Menu,
@@ -21,6 +23,7 @@ import {
   X,
 } from "lucide-react";
 import {
+  ENGINEERING_PILLARS,
   EXPERIENCES,
   PROFILE,
   PROJECTS,
@@ -30,6 +33,7 @@ import {
   type ProjectCategory,
   type ProjectItem,
 } from "@/data/profile";
+import { ArchitectureBlueprint } from "@/components/ArchitectureBlueprint";
 import { HeroBlueprintDiagram } from "@/components/HeroBlueprintDiagram";
 
 function GitHubIcon({ className }: { className?: string }) {
@@ -148,6 +152,12 @@ export function PortfolioClient() {
               className="transition-colors hover:text-blue-600"
             >
               {t.nav.projects}
+            </a>
+            <a
+              href="#approach"
+              className="transition-colors hover:text-blue-600"
+            >
+              {t.nav.approach}
             </a>
             <a
               href="#experience"
@@ -288,6 +298,9 @@ export function PortfolioClient() {
               <a href="#projects" onClick={() => setMobileMenuOpen(false)}>
                 {t.nav.projects}
               </a>
+              <a href="#approach" onClick={() => setMobileMenuOpen(false)}>
+                {t.nav.approach}
+              </a>
               <a href="#experience" onClick={() => setMobileMenuOpen(false)}>
                 {t.nav.experience}
               </a>
@@ -403,13 +416,13 @@ export function PortfolioClient() {
               </div>
 
               {/* Interactive Filter Pills */}
-              <div className="inline-flex self-start rounded-xl border border-slate-200 bg-white p-1 shadow-xs">
-                {(["all", "automation", "fullstack"] as const).map((filter) => (
+              <div className="inline-flex flex-wrap self-start rounded-xl border border-slate-200 bg-white p-1 shadow-xs">
+                {(["all", "automation", "enterprise", "fullstack"] as const).map((filter) => (
                   <button
                     key={filter}
                     type="button"
                     onClick={() => setActiveFilter(filter)}
-                    className={`rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
+                    className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
                       activeFilter === filter
                         ? "bg-blue-600 text-white shadow-xs"
                         : "text-slate-600 hover:text-slate-900"
@@ -430,7 +443,7 @@ export function PortfolioClient() {
                   className="group flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-6 shadow-[0_8px_24px_-12px_rgba(15,23,42,0.08)] transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-[0_16px_36px_-14px_rgba(37,99,235,0.18)] cursor-pointer"
                 >
                   <div>
-                    <div className="flex items-center justify-between gap-2">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
                       <span
                         className={`inline-flex items-center rounded-full px-3 py-1 text-[11px] font-semibold ${getBadgeStyle(
                           project.badgeColor
@@ -438,8 +451,23 @@ export function PortfolioClient() {
                       >
                         {project.badge[locale]}
                       </span>
-                      <span className="font-mono text-[11px] text-slate-400">
-                        {project.period}
+                      <span
+                        className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-mono text-[10.5px] font-medium ${
+                          project.access === "public"
+                            ? "bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200/80"
+                            : "bg-slate-100 text-slate-600 ring-1 ring-slate-200/80"
+                        }`}
+                      >
+                        {project.access === "public" ? (
+                          <Globe className="h-3 w-3" />
+                        ) : (
+                          <Lock className="h-3 w-3" />
+                        )}
+                        <span>
+                          {project.access === "public"
+                            ? t.projects.accessPublic
+                            : t.projects.accessPrivate}
+                        </span>
                       </span>
                     </div>
 
@@ -518,6 +546,43 @@ export function PortfolioClient() {
                     </div>
                   </div>
                 </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* How I Engineer & Ship Section */}
+        <section
+          id="approach"
+          className="border-t border-slate-200/70 bg-white/85 py-16 sm:py-20"
+        >
+          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+            <div className="font-mono text-xs font-semibold uppercase tracking-wider text-blue-600">
+              {t.approach.eyebrow}
+            </div>
+            <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+              {t.approach.title}
+            </h2>
+            <p className="mt-2 max-w-2xl text-sm text-slate-600 sm:text-base">
+              {t.approach.subtitle}
+            </p>
+
+            <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {ENGINEERING_PILLARS.map((pillar) => (
+                <div
+                  key={pillar.id}
+                  className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs transition-colors hover:border-blue-200"
+                >
+                  <span className="inline-flex rounded-md bg-blue-50 px-2 py-0.5 font-mono text-xs font-bold text-blue-600">
+                    {pillar.code}
+                  </span>
+                  <h3 className="mt-3 text-sm font-bold text-slate-900">
+                    {pillar.title[locale]}
+                  </h3>
+                  <p className="mt-2 text-xs leading-relaxed text-slate-600">
+                    {pillar.description[locale]}
+                  </p>
+                </div>
               ))}
             </div>
           </div>
@@ -863,11 +928,33 @@ export function PortfolioClient() {
                   {selectedProject.period}
                 </span>
               </div>
+              <div>
+                <span className="font-mono text-slate-400">{t.projects.modalAccess}: </span>
+                <span className="font-semibold text-slate-800">
+                  {selectedProject.access === "public"
+                    ? t.projects.accessPublic
+                    : t.projects.accessPrivate}
+                </span>
+              </div>
             </div>
 
-            <p className="mt-4 text-sm leading-relaxed text-slate-600">
-              {selectedProject.summary[locale]}
-            </p>
+            <div className="mt-5">
+              <h4 className="font-mono text-xs font-semibold uppercase tracking-wider text-blue-600">
+                {t.projects.modalProblem}
+              </h4>
+              <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                {selectedProject.problem[locale]}
+              </p>
+            </div>
+
+            <div className="mt-5">
+              <h4 className="font-mono text-xs font-semibold uppercase tracking-wider text-blue-600">
+                {t.projects.modalArchitecture}
+              </h4>
+              <div className="mt-2.5">
+                <ArchitectureBlueprint steps={selectedProject.architecture} />
+              </div>
+            </div>
 
             <div className="mt-5">
               <h4 className="font-mono text-xs font-semibold uppercase tracking-wider text-blue-600">

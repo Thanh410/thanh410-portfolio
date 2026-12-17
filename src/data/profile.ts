@@ -1,10 +1,16 @@
 export type Locale = "en" | "vi";
 
-export type ProjectCategory = "all" | "automation" | "fullstack";
+export type ProjectCategory = "all" | "automation" | "enterprise" | "fullstack";
+
+export interface ArchitectureStep {
+  layer: string;
+  nodes: string[];
+}
 
 export interface ProjectItem {
   id: string;
   category: Exclude<ProjectCategory, "all">;
+  access: "public" | "private";
   badge: {
     en: string;
     vi: string;
@@ -15,6 +21,11 @@ export interface ProjectItem {
     en: string;
     vi: string;
   };
+  problem: {
+    en: string;
+    vi: string;
+  };
+  architecture: ArchitectureStep[];
   details: {
     en: string[];
     vi: string[];
@@ -35,6 +46,19 @@ export interface ProjectItem {
     label: string;
     value: string;
   }[];
+}
+
+export interface EngineeringPillar {
+  id: string;
+  code: string;
+  title: {
+    en: string;
+    vi: string;
+  };
+  description: {
+    en: string;
+    vi: string;
+  };
 }
 
 export interface ExperienceItem {
@@ -136,7 +160,8 @@ export const UI_TEXT = {
   en: {
     nav: {
       overview: "Overview",
-      projects: "Projects",
+      projects: "Case Studies",
+      approach: "How I Build",
       experience: "Experience",
       stack: "Stack",
       contact: "Contact",
@@ -145,31 +170,43 @@ export const UI_TEXT = {
     hero: {
       badge: "Fullstack & AI Automation Engineer",
       subtitle:
-        "Engineering scalable NestJS & Next.js platforms and production-ready n8n & AI Agent automation.",
-      ctaProjects: "Explore Projects",
+        "Engineering scalable NestJS & Next.js enterprise platforms alongside production-ready AI Agents, RAG pipelines, and n8n automation.",
+      ctaProjects: "Explore Case Studies",
       ctaContact: "Contact Me",
       trustExp: "4+ Years Exp",
-      trustLoc: "HCMC",
+      trustLoc: "Ho Chi Minh City (Remote-ready)",
       trustCert: "DevOps & Linux LFS101",
     },
     projects: {
-      eyebrow: "SELECTED SYSTEMS",
-      title: "Featured Projects",
+      eyebrow: "SELECTED CASE STUDIES",
+      title: "Systems & Active Engineering Work",
       subtitle:
-        "Production systems spanning AI workflow automation, fullstack web platforms, and high-reliability backend APIs.",
+        "Real-world systems spanning Applied AI & RAG, multi-tenant enterprise backends (CRM, HIS, ERP), and high-speed SEO automation. Click any card to inspect its problem statement and architecture.",
       filters: {
         all: "All Systems",
         automation: "AI & Automation",
-        fullstack: "Fullstack & Backend",
+        enterprise: "Enterprise (HIS / CRM / ERP)",
+        fullstack: "Fullstack & SEO",
       },
-      viewDetails: "Inspect Architecture",
+      accessPublic: "Public · Live Demo",
+      accessPrivate: "Private · Architecture Showcase",
+      viewDetails: "Case Study",
       modalRole: "Role",
       modalPeriod: "Timeline",
-      modalHighlights: "Key Contributions & Architecture",
-      modalStack: "Technology Stack",
+      modalAccess: "Visibility",
+      modalProblem: "01 · Business Problem & Context",
+      modalArchitecture: "02 · System Architecture Blueprint",
+      modalHighlights: "03 · Key Engineering Decisions & Contributions",
+      modalStack: "04 · Technology Stack",
       viewSource: "Source Code",
       liveDemo: "Live Demo",
       close: "Close",
+    },
+    approach: {
+      eyebrow: "ENGINEERING WORKFLOW",
+      title: "How I Engineer & Ship",
+      subtitle:
+        "Built for international and local engineering teams that care about security boundaries, testability, and clean handover.",
     },
     experience: {
       eyebrow: "CAREER TIMELINE",
@@ -188,9 +225,9 @@ export const UI_TEXT = {
     },
     contact: {
       eyebrow: "LET'S COLLABORATE",
-      title: "Ready to build reliable systems or automate operations?",
+      title: "Looking for a Fullstack, Backend, or AI Automation Engineer?",
       subtitle:
-        "Open to Fullstack Developer, Backend Engineer, and AI Automation / n8n Workflow opportunities.",
+        "Available for full-time roles (Vietnam & Remote International) and focused system architecture / automation engagements.",
       copyEmail: "Copy Email",
       copied: "Email Copied",
       githubBtn: "View GitHub",
@@ -200,7 +237,8 @@ export const UI_TEXT = {
   vi: {
     nav: {
       overview: "Tổng quan",
-      projects: "Dự án",
+      projects: "Case Study",
+      approach: "Cách làm việc",
       experience: "Kinh nghiệm",
       stack: "Công nghệ",
       contact: "Liên hệ",
@@ -209,31 +247,43 @@ export const UI_TEXT = {
     hero: {
       badge: "Kỹ sư Fullstack & AI Automation",
       subtitle:
-        "Xây dựng nền tảng NestJS & Next.js mở rộng tốt cùng các hệ thống tự động hóa n8n & AI Agent vận hành thực tế.",
-      ctaProjects: "Xem Dự án",
+        "Thiết kế hệ thống doanh nghiệp NestJS & Next.js mở rộng tốt, kết hợp AI Agent, RAG trích dẫn nguồn và tự động hóa vận hành n8n.",
+      ctaProjects: "Xem Case Study",
       ctaContact: "Liên hệ ngay",
       trustExp: "4+ Năm kinh nghiệm",
-      trustLoc: "TP.HCM",
+      trustLoc: "TP.HCM (Sẵn sàng Remote)",
       trustCert: "Chứng chỉ DevOps & Linux LFS101",
     },
     projects: {
-      eyebrow: "HỆ THỐNG TIÊU BIỂU",
-      title: "Dự án Nổi bật",
+      eyebrow: "CASE STUDY TIÊU BIỂU",
+      title: "Hệ thống Thực chiến & Dự án Đang xây dựng",
       subtitle:
-        "Các hệ thống thực tế kết hợp giữa tự động hóa AI/workflow, nền tảng web tối ưu SEO và backend API hiệu năng cao.",
+        "Các hệ thống thực tế từ Applied AI & RAG, nền tảng doanh nghiệp đa tenant (CRM, HIS, ERP) đến tự động hóa SEO đa site. Bấm vào từng thẻ để xem bài toán và sơ đồ kiến trúc.",
       filters: {
         all: "Tất cả",
         automation: "AI & Automation",
-        fullstack: "Fullstack & Backend",
+        enterprise: "Hệ thống Doanh nghiệp (HIS / CRM / ERP)",
+        fullstack: "Fullstack & SEO",
       },
-      viewDetails: "Xem kiến trúc",
+      accessPublic: "Công khai · Có Live Demo",
+      accessPrivate: "Nội bộ · Trình bày Kiến trúc",
+      viewDetails: "Xem Case Study",
       modalRole: "Vai trò",
       modalPeriod: "Thời gian",
-      modalHighlights: "Đóng góp chính & Kiến trúc",
-      modalStack: "Công nghệ sử dụng",
+      modalAccess: "Phạm vi",
+      modalProblem: "01 · Bài toán & Bối cảnh Nghiệp vụ",
+      modalArchitecture: "02 · Sơ đồ Kiến trúc Hệ thống",
+      modalHighlights: "03 · Quyết định Kỹ thuật & Đóng góp Chính",
+      modalStack: "04 · Công nghệ Sử dụng",
       viewSource: "Mã nguồn",
       liveDemo: "Xem Demo Live",
       close: "Đóng",
+    },
+    approach: {
+      eyebrow: "QUY TRÌNH KỸ THUẬT",
+      title: "Cách tôi Thiết kế & Triển khai",
+      subtitle:
+        "Phù hợp với đội ngũ kỹ thuật tại Việt Nam và quốc tế đề cao bảo mật phân quyền, kiểm thử tự động và khả năng bàn giao sạch.",
     },
     experience: {
       eyebrow: "QUÁ TRÌNH LÀM VIỆC",
@@ -252,9 +302,9 @@ export const UI_TEXT = {
     },
     contact: {
       eyebrow: "KẾT NỐI HỢP TÁC",
-      title: "Sẵn sàng xây dựng hệ thống hoặc tự động hóa quy trình?",
+      title: "Bạn đang tìm Kỹ sư Fullstack, Backend hoặc AI Automation?",
       subtitle:
-        "Sẵn sàng cho các vị trí Fullstack Developer, Backend Engineer và AI Automation / n8n Workflow Developer.",
+        "Sẵn sàng cho các vị trí toàn thời gian (tại Việt Nam & Remote Quốc tế) cũng như các dự án kiến trúc hệ thống và tự động hóa.",
       copyEmail: "Sao chép Email",
       copied: "Đã sao chép",
       githubBtn: "Xem GitHub",
@@ -263,38 +313,108 @@ export const UI_TEXT = {
   },
 } as const;
 
+export const ENGINEERING_PILLARS: EngineeringPillar[] = [
+  {
+    id: "spec-driven",
+    code: "01",
+    title: {
+      en: "Architecture & Spec-Driven",
+      vi: "Kiến trúc & Đặc tả Rõ ràng",
+    },
+    description: {
+      en: "Define domain boundaries, API contracts, and database schemas before coding so features scale cleanly without tangled tech debt.",
+      vi: "Chốt ranh giới nghiệp vụ, hợp đồng API và lược đồ DB trước khi code để hệ thống mở rộng sạch, tránh nợ kỹ thuật.",
+    },
+  },
+  {
+    id: "security-rbac",
+    code: "02",
+    title: {
+      en: "Security & Tenant Isolation",
+      vi: "Bảo mật & Phân quyền Chặt chẽ",
+    },
+    description: {
+      en: "Enforce server-issued tokens, RBAC permission matrices, tenant isolation, bounded uploads, and sanitized client errors by default.",
+      vi: "Áp dụng token ký từ server, phân quyền RBAC, cô lập dữ liệu đa tenant, giới hạn upload streaming và ẩn lỗi nội bộ ngay từ đầu.",
+    },
+  },
+  {
+    id: "quality-gates",
+    code: "03",
+    title: {
+      en: "Automated Tests & Eval Gates",
+      vi: "Kiểm thử Tự động & Cổng Đánh giá",
+    },
+    description: {
+      en: "Ship with unit/integration tests, RAG regression thresholds (Recall@k, citation checks), and independent code review before merge.",
+      vi: "Bàn giao kèm unit/integration tests, ngưỡng regression cho RAG (Recall@k, citation) và review bảo mật độc lập trước khi merge.",
+    },
+  },
+  {
+    id: "docker-ops",
+    code: "04",
+    title: {
+      en: "Dockerized & Observable Ops",
+      vi: "Đóng gói Docker & Quan sát Hệ thống",
+    },
+    description: {
+      en: "Reproducible Docker Compose stacks, structured request/tool logging, health checks, and Core Web Vitals monitoring in production.",
+      vi: "Chuẩn hóa môi trường bằng Docker Compose, structured logging theo request/tool, health check và giám sát Core Web Vitals thực tế.",
+    },
+  },
+];
+
 export const PROJECTS: ProjectItem[] = [
   {
     id: "ai-support-agent-rag",
     category: "automation",
+    access: "public",
     badge: {
       en: "AI Agent & RAG · Open Source",
       vi: "AI Agent & RAG · Mã nguồn mở",
     },
     badgeColor: "indigo",
-    title: "AI Customer Support Agent & RAG Knowledge Base",
+    title: "AI Customer Support Agent & Grounded RAG",
     summary: {
-      en: "Production-grade FastAPI & Next.js support platform combining schema-validated Tool Calling, multi-turn sessions, human handoff, and grounded RAG citations with automated Recall@3 evaluation.",
-      vi: "Nền tảng hỗ trợ khách hàng FastAPI & Next.js kết hợp Tool Calling theo schema, hội thoại đa lượt theo session, chuyển nhân viên (human handoff) và RAG trích dẫn nguồn kèm đánh giá Recall@3 tự động.",
+      en: "Production-grade FastAPI & Next.js support workspace with schema-validated Tool Calling, multi-turn sessions, human handoff, grounded RAG citations, and an interactive X-Ray execution trace.",
+      vi: "Nền tảng CSKH AI bằng FastAPI & Next.js kết hợp Tool Calling theo schema, hội thoại đa lượt theo session, chuyển nhân viên (human handoff), RAG trích dẫn nguồn và X-Ray Inspector thời gian thực.",
     },
+    problem: {
+      en: "Generic LLM chatbots hallucinate policies, leak internal errors, and fail to integrate safely with live order systems. Support teams need verifiable citations, strict refusal when evidence is missing, and seamless escalation to human agents.",
+      vi: "Các chatbot LLM thông thường dễ bịa đặt chính sách, rò rỉ lỗi nội bộ và khó tích hợp an toàn với dữ liệu đơn hàng. Đội ngũ CSKH cần câu trả lời có trích dẫn nguồn kiểm chứng được, biết từ chối khi thiếu dữ liệu và chuyển nhân viên kèm tóm tắt.",
+    },
+    architecture: [
+      {
+        layer: "Client & X-Ray UI",
+        nodes: ["Next.js 16 (EN / VI)", "1-Click Guided Scenarios", "Live Execution Trace"],
+      },
+      {
+        layer: "FastAPI Security & Agent",
+        nodes: ["HMAC-SHA256 Bearer Auth", "Pydantic Tool Calling", "Human Handoff Engine"],
+      },
+      {
+        layer: "RAG, Storage & Providers",
+        nodes: ["Streaming Upload (413 Guard)", "SQLite + Cosine Retrieval", "Mock / Gemini / OpenAI / Ollama"],
+      },
+    ],
     details: {
       en: [
-        "Built a hybrid FastAPI backend with schema-validated Tool Calling (order lookup, knowledge search, human escalation), multi-turn SQLite session isolation, and structured request/tool observability logs.",
-        "Implemented grounded RAG document ingestion (.md, .txt, .pdf) with streaming 10MB upload guards (HTTP 413), overlapping chunk citations, and strict out-of-scope refusal when evidence is insufficient.",
-        "Hardened security with server-issued HMAC-SHA256 signed Bearer principal tokens (anti-spoofing), fail-closed production secret enforcement, and sanitized client error codes.",
-        "Verified with 38/38 automated pytest tests (0 warnings), a 15-case regression-gated RAG eval suite (100% Recall@3, Citation Accuracy & Refusal Rate), and multi-stage Docker Compose deployment.",
+        "Built a 3-column Recruiter-Ready Next.js 16 UI (Guided Scenarios + Live Chat + X-Ray Execution Trace) supporting bilingual EN/VI and an interactive architecture modal.",
+        "Implemented schema-validated Tool Calling (order lookup, knowledge search, human escalation) with multi-turn SQLite session isolation and structured request logs.",
+        "Hardened security with server-issued HMAC-SHA256 signed Bearer principal tokens (anti-spoofing), streaming 10MB upload limits (HTTP 413), and sanitized error responses.",
+        "Verified with 46/46 pytest tests (0 warnings), a 15-case regression-gated RAG eval suite (100% Recall@3, Citation Accuracy & Refusal Rate), and local Ollama + Docker support.",
       ],
       vi: [
-        "Xây dựng backend FastAPI tích hợp Tool Calling có Pydantic schema (tra cứu đơn hàng, tìm tài liệu, chuyển nhân viên), quản lý hội thoại đa lượt trên SQLite và structured logging theo từng request/session.",
-        "Triển khai pipeline RAG upload tài liệu (.md, .txt, .pdf) với cơ chế đọc streaming giới hạn 10MB (HTTP 413), trích dẫn đoạn nguồn chính xác và từ chối trả lời khi thiếu bằng chứng.",
-        "Tăng cường bảo mật với Server-issued HMAC-SHA256 Signed Bearer Token chống giả mạo danh tính, kiểm tra secret chặt (fail-closed) và ẩn chi tiết lỗi nội bộ khỏi response.",
-        "Kiểm chứng độc lập đạt 38/38 pytest pass (0 warnings), bộ đánh giá RAG 15 ca đạt 100% Recall@3, Citation Accuracy & Refusal Rate cùng Docker Compose hoàn chỉnh.",
+        "Thiết kế giao diện Next.js 16 3 cột trực quan (Kịch bản 1-Click + Live Chat + Live X-Ray Execution Trace), hỗ trợ song ngữ EN/VI và modal sơ đồ kiến trúc.",
+        "Triển khai Tool Calling có Pydantic schema (tra cứu đơn hàng, tìm tài liệu, chuyển nhân viên) kèm tách biệt phiên đa lượt trên SQLite và structured logs.",
+        "Tăng cường bảo mật bằng Server-issued HMAC-SHA256 Signed Bearer Token chống giả mạo, giới hạn upload streaming 10MB (HTTP 413) và ẩn chi tiết lỗi nội bộ.",
+        "Kiểm chứng độc lập đạt 46/46 pytest pass (0 warnings), bộ đánh giá RAG 15 ca đạt 100% Recall@3, Citation Accuracy & Refusal Rate, hỗ trợ chạy cả Ollama local và Docker.",
       ],
     },
-    tech: ["Python", "FastAPI", "Next.js", "RAG", "SQLite", "Ollama", "HMAC Auth", "Docker", "pytest"],
+    tech: ["Python", "FastAPI", "Next.js 16", "RAG", "SQLite", "Ollama", "HMAC Auth", "Docker", "pytest"],
     metric: {
-      en: "44/44 Pytest · Recall@3 100% · Live X-Ray Demo",
-      vi: "44/44 Pytest · Recall@3 100% · Live X-Ray Demo",
+      en: "46/46 Pytest · Recall@3 100% · Live X-Ray Demo",
+      vi: "46/46 Pytest · Recall@3 100% · Live X-Ray Demo",
     },
     period: "12/2026 · Featured Case Study",
     role: {
@@ -304,159 +424,337 @@ export const PROJECTS: ProjectItem[] = [
     repoUrl: "https://github.com/Thanh410/ai-support-agent-rag",
     demoUrl: "https://ai-support-agent-rag.vercel.app",
     benchmarks: [
-      { label: "Pytest", value: "44/44 PASS" },
+      { label: "Pytest", value: "46/46 PASS" },
       { label: "Recall@3", value: "100%" },
       { label: "Citation", value: "100%" },
       { label: "Refusal", value: "100%" },
     ],
   },
   {
+    id: "multi-tenant-sme-crm",
+    category: "enterprise",
+    access: "private",
+    badge: {
+      en: "Enterprise CRM · Active Build",
+      vi: "CRM Doanh nghiệp · Đang phát triển",
+    },
+    badgeColor: "blue",
+    title: "Multi-Tenant Omnichannel SME CRM",
+    summary: {
+      en: "Production-grade monorepo CRM for Vietnamese SMEs integrating Zalo OA & Facebook Messenger, strict tenant isolation, RBAC permission guards, BullMQ background jobs, and audit trails.",
+      vi: "Hệ thống CRM monorepo cho doanh nghiệp SME Việt Nam tích hợp Zalo OA & Facebook Messenger, cô lập dữ liệu đa tenant, phân quyền RBAC, hàng đợi BullMQ và audit log đầy đủ.",
+    },
+    problem: {
+      en: "Growing SME sales teams juggle fragmented leads across Zalo OA and Facebook Messenger while risking cross-tenant data exposure during exports, reporting, and role changes.",
+      vi: "Đội sales doanh nghiệp vừa và nhỏ thường quản lý lead rời rạc giữa Zalo OA và Facebook Messenger, đồng thời đối mặt rủi ro lộ dữ liệu chéo giữa các tenant khi xuất báo cáo hoặc phân quyền.",
+    },
+    architecture: [
+      {
+        layer: "Omnichannel & Web App",
+        nodes: ["Next.js App Router", "TanStack Query + Zustand", "Zalo OA & FB Messenger"],
+      },
+      {
+        layer: "Modular NestJS API",
+        nodes: ["JWT 15m + Refresh Rotation", "Tenant-Scoped RBAC Guards", "Audit Log & Export Controls"],
+      },
+      {
+        layer: "Data & Async Workers",
+        nodes: ["PostgreSQL 16 + Prisma 5", "Redis 7 + BullMQ", "pnpm + Turborepo"],
+      },
+    ],
+    details: {
+      en: [
+        "Architected a pnpm/Turborepo monorepo combining NestJS 10, Prisma 5, PostgreSQL 16, Redis 7/BullMQ, and Next.js App Router with strict TypeScript & Zod validation.",
+        "Implemented JWT authentication with 15-minute access tokens, 7-day refresh rotation, fine-grained RBAC, and tenant-scoped artifact export isolation.",
+        "Engineered omnichannel messaging connectors for Zalo OA and Facebook Messenger with queued background processing and full audit logging.",
+      ],
+      vi: [
+        "Thiết kế monorepo pnpm/Turborepo kết hợp NestJS 10, Prisma 5, PostgreSQL 16, Redis 7/BullMQ và Next.js App Router với chuẩn hóa dữ liệu bằng TypeScript & Zod.",
+        "Xây dựng xác thực JWT (access token 15 phút + refresh rotation 7 ngày), phân quyền RBAC chi tiết và khóa cô lập tenant khi xuất tệp/báo cáo.",
+        "Tích hợp kênh hội thoại Zalo OA và Facebook Messenger qua hàng đợi xử lý nền BullMQ kèm hệ thống audit log minh bạch.",
+      ],
+    },
+    tech: ["NestJS 10", "Next.js", "PostgreSQL 16", "Prisma 5", "Redis 7", "BullMQ", "Zalo OA", "Turborepo"],
+    metric: {
+      en: "Multi-Tenant RBAC · Omnichannel Queue",
+      vi: "Đa Tenant RBAC · Hàng đợi Đa kênh",
+    },
+    period: "2026 · Active System",
+    role: {
+      en: "Lead Fullstack & Backend Engineer",
+      vi: "Kỹ sư Fullstack & Backend chính",
+    },
+  },
+  {
+    id: "his-mvp-healthcare",
+    category: "enterprise",
+    access: "private",
+    badge: {
+      en: "Healthcare HIS · Active Build",
+      vi: "Hệ thống Bệnh viện HIS · Đang phát triển",
+    },
+    badgeColor: "slate",
+    title: "SME Hospital Information System (HIS MVP)",
+    summary: {
+      en: "Reproducible monorepo healthcare platform featuring server-managed staff sessions, role/permission IAM, hospital facility hierarchy, service catalog, and modular clinical workflow foundations.",
+      vi: "Nền tảng quản lý bệnh viện SME dạng monorepo với xác thực phiên quản lý từ server, phân quyền nhân sự IAM, cấu trúc khoa phòng, danh mục dịch vụ và nền tảng mở rộng lâm sàng.",
+    },
+    problem: {
+      en: "Healthcare operations require deterministic auditability, strict staff access boundaries across hospital departments, and reproducible deployments before layering clinical modules (eMAR, nursing, billing).",
+      vi: "Nghiệp vụ y tế đòi hỏi độ chính xác, khả năng truy vết cao, phân tách quyền truy cập chặt theo từng khoa phòng và môi trường triển khai tái lập được trước khi mở rộng sang các phân hệ lâm sàng.",
+    },
+    architecture: [
+      {
+        layer: "Authenticated Web Shell",
+        nodes: ["Vietnamese Admin Portal", "Role-Gated Navigation", "Facility & Staff Views"],
+      },
+      {
+        layer: "Modular NestJS Core",
+        nodes: ["M00 Foundation & Logging", "M01 Server-Managed IAM", "M02 Facility & Service Catalog"],
+      },
+      {
+        layer: "Reproducible Infra",
+        nodes: ["PostgreSQL + Prisma Migrations", "Docker Compose Stack", "Automated CI & PR Gates"],
+      },
+    ],
+    details: {
+      en: [
+        "Built staged enterprise modules (M00 Foundation, M01 Staff IAM with server-managed sessions & permissions, M02 Facility hierarchy & service catalog).",
+        "Enforced strict PR scope hygiene, reproducible Prisma migrations, automated test suites, and single-command Docker Compose startup on Node.js 24 LTS + pnpm 10.",
+        "Structured clean domain boundaries ready for M03+ clinical workflows (nursing eMAR, patient records, and billing).",
+      ],
+      vi: [
+        "Xây dựng hệ thống theo lộ trình phân hệ chặt chẽ (M00 Foundation, M01 IAM nhân sự với session quản lý trên server, M02 cấu trúc cơ sở/khoa phòng & danh mục dịch vụ).",
+        "Áp dụng quy trình PR scope hygiene, Prisma migrations tái lập được, bộ test tự động và khởi chạy trọn bộ bằng Docker Compose trên Node.js 24 LTS + pnpm 10.",
+        "Thiết kế ranh giới domain sạch, sẵn sàng mở rộng sang các phân hệ lâm sàng M03+ (điều dưỡng eMAR, hồ sơ bệnh án, viện phí).",
+      ],
+    },
+    tech: ["NestJS", "Node.js 24", "PostgreSQL", "Prisma", "pnpm", "Docker Compose", "RBAC IAM"],
+    metric: {
+      en: "Staged Clinical Architecture · CI Verified",
+      vi: "Kiến trúc Phân hệ Y tế · Kiểm thử CI",
+    },
+    period: "2026 · Active System",
+    role: {
+      en: "Backend & Systems Architect",
+      vi: "Kiến trúc sư Backend & Hệ thống",
+    },
+  },
+  {
+    id: "seo-command-center",
+    category: "fullstack",
+    access: "private",
+    badge: {
+      en: "SEO Automation · Production",
+      vi: "Tự động hóa SEO · Vận hành thực tế",
+    },
+    badgeColor: "blue",
+    title: "Multi-Site SEO Command Center",
+    summary: {
+      en: "Centralized Next.js & Vercel Cron orchestration platform synchronizing WordPress connectors across 14+ websites with scheduled publishing, Notion editorial approval, and technical SEO audits.",
+      vi: "Nền tảng điều phối SEO tập trung bằng Next.js & Vercel Cron đồng bộ WordPress Connector trên hơn 14 website, tự động lên lịch xuất bản, quy trình duyệt bài Notion và kiểm soát Technical SEO.",
+    },
+    problem: {
+      en: "Managing technical SEO, medical/editorial approvals, and plugin synchronization manually across 14+ content websites creates version drift, broken redirects, and slow publishing cycles.",
+      vi: "Quản trị Technical SEO, quy trình duyệt nội dung y khoa và đồng bộ connector thủ công trên hơn 14 website dễ gây lệch phiên bản, lỗi chuyển hướng và chậm tiến độ xuất bản.",
+    },
+    architecture: [
+      {
+        layer: "Editorial & Control Plane",
+        nodes: ["Next.js Command Center", "Notion Approval Sync", "Competitor & Pillar Tracker"],
+      },
+      {
+        layer: "Scheduled Automation",
+        nodes: ["Vercel Cron + Bearer Guard", "Draft-Only Safety Checks", "Connector Sync Pipeline"],
+      },
+      {
+        layer: "Multi-Site Edge Fleet",
+        nodes: ["14+ WordPress Sites", "ESO SEO Connector v2.3.4", "GA4 & Search Console"],
+      },
+    ],
+    details: {
+      en: [
+        "Built a centralized Next.js orchestration hub with authenticated Vercel Cron jobs (`/api/cron` protected by `CRON_SECRET`) for reliable scheduled publishing.",
+        "Standardized and synchronized the custom WordPress SEO connector (`v2.3.4`) across 14+ live websites with pillar content upgrade workflows.",
+        "Integrated Notion editorial approval gates and draft-only staging verification to prevent unapproved medical content from publishing.",
+      ],
+      vi: [
+        "Xây dựng trung tâm điều phối Next.js kết hợp Vercel Cron bảo vệ bằng `CRON_SECRET` giúp lên lịch xuất bản và đồng bộ tự động ổn định.",
+        "Chuẩn hóa và đồng bộ WordPress SEO Connector (`v2.3.4`) đồng loạt ra 14+ website vận hành thực tế cùng quy trình nâng cấp bài trụ cột.",
+        "Tích hợp cổng duyệt nội dung từ Notion và chế độ kiểm thử draft-only trước khi xuất bản nhằm đảm bảo an toàn nội dung chuyên môn.",
+      ],
+    },
+    tech: ["Next.js", "TypeScript", "Vercel Cron", "WordPress REST API", "Notion API", "Technical SEO"],
+    metric: {
+      en: "14+ Sites Synchronized · v2.3.4 Fleet",
+      vi: "Đồng bộ 14+ Website · Hệ thống v2.3.4",
+    },
+    period: "2026 · Production",
+    role: {
+      en: "Fullstack & SEO Automation Engineer",
+      vi: "Kỹ sư Fullstack & Tự động hóa SEO",
+    },
+  },
+  {
+    id: "scrap-management-platform",
+    category: "enterprise",
+    access: "private",
+    badge: {
+      en: "ERP & Operations · Active Build",
+      vi: "ERP Vận hành · Đang phát triển",
+    },
+    badgeColor: "slate",
+    title: "Scrap Trade & Inventory Operations Platform",
+    summary: {
+      en: "End-to-end commodity trading workflow system (Deal → Batch → Weighing → Classification → Purchase → Inventory → Sale) backed by NestJS 11 runtime-configurable RBAC and PostgreSQL.",
+      vi: "Hệ thống quản lý chuỗi nghiệp vụ thu mua và kinh doanh phế liệu (Thương vụ → Lô hàng → Cân/Phân loại → Thu mua → Kho → Bán hàng) trên nền NestJS 11 RBAC cấu hình runtime và PostgreSQL.",
+    },
+    problem: {
+      en: "Scrap and commodity trading businesses struggle with manual weighing sheets, complex commission/payment tracking, and rigid permission systems that cannot adapt to changing branch roles.",
+      vi: "Doanh nghiệp thu mua phế liệu thường bị thất thoát do ghi chép cân đo thủ công, theo dõi công nợ/hoa hồng phức tạp và hệ thống phân quyền cứng nhắc không linh hoạt theo từng chi nhánh.",
+    },
+    architecture: [
+      {
+        layer: "Operations App",
+        nodes: ["Deal & Batch Intake", "Weighing & Classification", "Purchase & Payment Flows"],
+      },
+      {
+        layer: "NestJS 11 Core API",
+        nodes: ["Runtime-Configurable RBAC", "Branch & Staff Hierarchy", "E2E Verified Endpoints"],
+      },
+      {
+        layer: "Relational Data Layer",
+        nodes: ["PostgreSQL + Prisma", "Transactional Ledger", "Automated Test Suite"],
+      },
+    ],
+    details: {
+      en: [
+        "Engineered a NestJS 11 + Prisma + PostgreSQL backend featuring admin runtime-configurable authentication, RBAC policies, and organizational hierarchy.",
+        "Modeled the full domain lifecycle from Deal & Batch intake through Weighing, Classification, Purchases, Payments, Inventory, and Sales.",
+        "Added automated end-to-end tests covering purchase updates and payment reconciliation workflows.",
+      ],
+      vi: [
+        "Phát triển backend NestJS 11 + Prisma + PostgreSQL với hệ thống phân quyền RBAC cấu hình động tại runtime bởi admin và cây tổ chức nhân sự.",
+        "Mô hình hóa trọn chuỗi nghiệp vụ từ Deal, Batch, Cân đo, Phân loại đến Thu mua, Thanh toán, Kho và Bán hàng.",
+        "Xây dựng bộ kiểm thử tự động end-to-end cho luồng cập nhật phiếu mua và đối soát thanh toán.",
+      ],
+    },
+    tech: ["NestJS 11", "TypeScript", "PostgreSQL", "Prisma", "Runtime RBAC", "E2E Testing"],
+    metric: {
+      en: "Runtime RBAC · Full Trade Lifecycle",
+      vi: "RBAC Động · Chuỗi Nghiệp vụ Khép kín",
+    },
+    period: "2026 · Active System",
+    role: {
+      en: "Fullstack & Backend Developer",
+      vi: "Fullstack & Backend Developer",
+    },
+  },
+  {
     id: "box-genfarmer-maxcase",
     category: "automation",
+    access: "private",
     badge: {
       en: "AI & n8n Automation",
       vi: "AI & n8n Automation",
     },
     badgeColor: "blue",
-    title: "Box Genfarmer & Maxcase System",
+    title: "Box Genfarmer, Maxcase & Marketing AI Suite",
     summary: {
-      en: "Production n8n & Apps Script automation systems for standardized content/data generation, task processing, and operational tracking.",
-      vi: "Hệ thống tự động hóa bằng n8n & Apps Script giúp chuẩn hóa luồng xử lý nội dung/dữ liệu, tác vụ và theo dõi vận hành.",
+      en: "Production n8n, Google Apps Script, and RAG automation workflows for standardized content generation, data crawling, operational tracking, and Telegram/Zalo notifications.",
+      vi: "Bộ hệ thống tự động hóa bằng n8n, Google Apps Script và RAG giúp chuẩn hóa luồng xử lý nội dung, crawl dữ liệu, theo dõi vận hành và cảnh báo qua Telegram/Zalo.",
     },
+    problem: {
+      en: "Operations and marketing teams spent hours daily copying data across spreadsheets, researching content manually, and chasing task statuses without error visibility.",
+      vi: "Đội vận hành và marketing mất nhiều giờ mỗi ngày để nhập liệu thủ công giữa các bảng tính, tổng hợp nội dung và theo dõi tiến độ mà thiếu cảnh báo lỗi tập trung.",
+    },
+    architecture: [
+      {
+        layer: "Triggers & Ingestion",
+        nodes: ["Webhooks & Schedules", "Google Sheets / Apps Script", "Data Crawling Pipelines"],
+      },
+      {
+        layer: "n8n & AI Orchestration",
+        nodes: ["n8n Multi-Step Workflows", "LLM APIs + RAG / VectorDB", "Validation & Manual Review"],
+      },
+      {
+        layer: "Storage & Alerts",
+        nodes: ["Supabase / PostgreSQL", "Docker on Linux VPS", "Telegram & Zalo Alerts"],
+      },
+    ],
     details: {
       en: [
-        "Developed Box Genfarmer to generate, organize, and process content/data workflows with standardized execution steps.",
-        "Built Maxcase System for workflow automation, structured data handling, task processing, and real-time operational tracking.",
-        "Integrated Google Sheets, REST APIs, webhooks, Supabase/PostgreSQL, and Telegram/Zalo notifications.",
-        "Engineered validation checkpoints, structured logs, manual review steps, and error handling for reliable daily operations.",
+        "Developed Box Genfarmer and Maxcase System to automate content/data workflows, task handling, and operational tracking with standardized execution steps.",
+        "Built AI-assisted marketing pipelines using LLMs, RAG, VectorDB, and LangChain while keeping workflow logic transparent and maintainable.",
+        "Designed validation checkpoints, structured logs, manual review steps, and full operational handover documentation.",
       ],
       vi: [
-        "Phát triển Box Genfarmer giúp tự động sinh, sắp xếp và xử lý luồng nội dung/dữ liệu theo quy trình chuẩn hóa.",
-        "Xây dựng Maxcase System hỗ trợ tự động hóa workflow, xử lý dữ liệu, quản lý tác vụ và theo dõi vận hành.",
-        "Tích hợp liền mạch Google Sheets, REST API, webhooks, Supabase/PostgreSQL và thông báo qua Telegram/Zalo.",
-        "Thiết kế bước kiểm tra dữ liệu (validation), logging, điểm duyệt thủ công và xử lý lỗi giúp hệ thống dễ bảo trì.",
+        "Phát triển Box Genfarmer và Maxcase System giúp tự động hóa luồng nội dung/dữ liệu, xử lý tác vụ và theo dõi vận hành theo quy trình chuẩn hóa.",
+        "Xây dựng pipeline marketing tích hợp LLM, RAG, VectorDB và LangChain với logic minh bạch, dễ kiểm soát và bảo trì.",
+        "Thiết kế các điểm kiểm tra dữ liệu (validation), logging, bước duyệt thủ công và tài liệu bàn giao vận hành đầy đủ.",
       ],
     },
-    tech: ["n8n", "Google Apps Script", "Supabase", "PostgreSQL", "Docker", "Webhooks"],
+    tech: ["n8n", "Google Apps Script", "LLM APIs", "RAG", "VectorDB", "Supabase", "Docker", "Telegram/Zalo"],
     metric: {
-      en: "Active · Standardized Workflows",
-      vi: "Đang vận hành · Quy trình chuẩn hóa",
+      en: "Production Workflows · Reduced Manual Ops",
+      vi: "Vận hành Thực tế · Giảm Thao tác Thủ công",
     },
     period: "12/2025 – Present",
     role: {
-      en: "Automation Engineer",
-      vi: "Kỹ sư Automation",
+      en: "Automation & AI Workflow Engineer",
+      vi: "Kỹ sư Automation & AI Workflow",
     },
   },
   {
-    id: "ai-agent-marketing",
-    category: "automation",
-    badge: {
-      en: "AI Agents & LLM",
-      vi: "AI Agents & LLM",
-    },
-    badgeColor: "indigo",
-    title: "AI Agent Suite for Marketing Ops",
-    summary: {
-      en: "AI-assisted automation flows using LLMs, RAG, VectorDB, and data crawling pipelines for content research and internal reporting.",
-      vi: "Bộ luồng tự động hóa ứng dụng LLM, RAG, VectorDB và pipeline thu thập dữ liệu hỗ trợ nghiên cứu nội dung & báo cáo marketing.",
-    },
-    details: {
-      en: [
-        "Created AI-assisted automation flows combining LLM APIs, RAG, VectorDB, and LangChain while keeping logic controllable.",
-        "Built data crawling and processing pipelines supporting content research, campaign operations, and automated reporting.",
-        "Connected output pipelines to Google Sheets, internal databases, and Telegram/Zalo alert channels.",
-        "Documented full input/output schemas, workflow logic, and handover runbooks for non-technical team operations.",
-      ],
-      vi: [
-        "Xây dựng luồng AI Agent kết hợp LLM APIs, RAG, VectorDB và LangChain với logic đơn giản, dễ kiểm soát.",
-        "Thiết kế pipeline crawl và làm sạch dữ liệu phục vụ nghiên cứu nội dung, vận hành chiến dịch và báo cáo tự động.",
-        "Kết nối dữ liệu đầu ra trực tiếp về Google Sheets, cơ sở dữ liệu nội bộ và kênh cảnh báo Telegram/Zalo.",
-        "Chuẩn hóa tài liệu luồng xử lý, cấu trúc input/output và hướng dẫn vận hành để bàn giao cho đội ngũ.",
-      ],
-    },
-    tech: ["LLM APIs", "RAG", "VectorDB", "LangChain", "FFmpeg", "Telegram/Zalo"],
-    metric: {
-      en: "Multi-step AI Orchestration",
-      vi: "Điều phối AI đa bước",
-    },
-    period: "12/2025 – Present",
-    role: {
-      en: "AI Workflow Developer",
-      vi: "Phát triển AI Workflow",
-    },
-  },
-  {
-    id: "sao-han-hospital",
+    id: "sao-han-trixgo-platforms",
     category: "fullstack",
+    access: "private",
     badge: {
-      en: "Enterprise Fullstack & SEO",
-      vi: "Fullstack & Technical SEO",
+      en: "Fullstack & High-Speed Web",
+      vi: "Fullstack & Hiệu năng Web",
     },
     badgeColor: "blue",
-    title: "Sao Han Hospital Web & SEO Platform",
+    title: "Hospital Web Platform & Enterprise Article CMS",
     summary: {
-      en: "Component-based Next.js & Prisma web platform with Core Web Vitals optimization, GA4/GSC analytics, and technical SEO architecture.",
-      vi: "Nền tảng web Next.js & Prisma theo kiến trúc component, tối ưu Core Web Vitals, GA4/GSC và cấu trúc Technical SEO toàn diện.",
+      en: "Component-based Next.js/Prisma platforms tuned for Core Web Vitals & Technical SEO (Sao Han Hospital), alongside modular NestJS/MongoDB/Redis backend services deployed with Docker & NGINX (Trixgo).",
+      vi: "Nền tảng web Next.js/Prisma tối ưu Core Web Vitals & Technical SEO (Bệnh viện Sao Hàn) cùng hệ thống Backend/CMS NestJS, MongoDB, Redis triển khai Docker & NGINX (Trixgo).",
     },
+    problem: {
+      en: "Content-heavy commercial and healthcare websites need sub-second page speed, clean SEO indexing, and resilient backend search APIs without relying on costly external vendors.",
+      vi: "Các hệ thống web y tế và nội dung lưu lượng lớn đòi hỏi tốc độ tải dưới 1 giây, cấu trúc SEO chuẩn xác và API tìm kiếm backend chịu tải ổn định mà không phụ thuộc đối tác ngoài.",
+    },
+    architecture: [
+      {
+        layer: "High-Speed Frontend",
+        nodes: ["Next.js (App & Pages Router)", "Core Web Vitals Tuning", "JSON-LD Schema & Sitemap"],
+      },
+      {
+        layer: "Modular Backend APIs",
+        nodes: ["NestJS Controller-Service-Repo", "Redis Cache & Sessions", "GA4 & Search Console"],
+      },
+      {
+        layer: "Data & Deployment",
+        nodes: ["MongoDB Compound Indexes", "Prisma / PostgreSQL", "Docker + NGINX + AWS S3"],
+      },
+    ],
     details: {
       en: [
-        "Built UI and internal-facing web systems using Next.js (App/Pages Router), React, TypeScript, Node.js, and Prisma.",
-        "Optimized Core Web Vitals (LCP, INP, CLS) via image/font optimization, hydration strategies, and caching.",
-        "Implemented full technical SEO: canonicals, hreflang, sitemap.xml, robots.txt, 301/302 redirects, and JSON-LD Schema.",
-        "Managed VPS, hosting, domain routing, GA4 & Google Search Console monitoring to eliminate vendor dependency.",
+        "Optimized Core Web Vitals (LCP, INP, CLS), caching, and full technical SEO (canonicals, hreflang, redirects, Schema structured data) for hospital web operations.",
+        "Architected modular NestJS RESTful APIs with MongoDB compound/text indexes and Redis caching/session management for fast article retrieval.",
+        "Managed production deployments directly across Docker, NGINX, VPS, hosting, and AWS S3 storage.",
       ],
       vi: [
-        "Xây dựng hệ thống web nội bộ, landing page và trang dịch vụ bằng Next.js (App/Pages Router), React, Node.js và Prisma.",
-        "Tối ưu Core Web Vitals (LCP, INP, CLS) qua tối ưu ảnh/font, chiến lược hydration và cấu hình caching.",
-        "Triển khai Technical SEO chuẩn: metadata, canonical, hreflang, sitemap.xml, redirects 301/302 và Schema Structured Data.",
-        "Trực tiếp quản trị VPS, hosting, domain, GA4 và Google Search Console giúp giảm phụ thuộc đối tác ngoài.",
+        "Tối ưu Core Web Vitals (LCP, INP, CLS), caching và toàn bộ Technical SEO (canonical, hreflang, redirects, Schema) cho hệ thống web bệnh viện.",
+        "Thiết kế RESTful API modular bằng NestJS kết hợp compound/text index trên MongoDB và Redis caching/session cho tốc độ truy vấn bài viết cao.",
+        "Trực tiếp triển khai và vận hành production trên Docker, NGINX, VPS, hosting và lưu trữ AWS S3.",
       ],
     },
-    tech: ["Next.js", "React", "Node.js", "Prisma", "WordPress", "GA4 & GSC"],
+    tech: ["Next.js", "NestJS", "React", "Prisma", "MongoDB", "Redis", "Docker", "NGINX", "GA4 & GSC"],
     metric: {
-      en: "Core Web Vitals & SEO Tuned",
-      vi: "Tối ưu Core Web Vitals & SEO",
+      en: "Core Web Vitals & 2+ Years Production",
+      vi: "Tối ưu Core Web Vitals · 2+ Năm Production",
     },
-    period: "10/2025 – Present",
-    role: {
-      en: "Fullstack Developer",
-      vi: "Fullstack Developer",
-    },
-  },
-  {
-    id: "trixgo-cms",
-    category: "fullstack",
-    badge: {
-      en: "Backend Architecture",
-      vi: "Kiến trúc Backend",
-    },
-    badgeColor: "slate",
-    title: "Trixgo Scalable Backend & Article CMS",
-    summary: {
-      en: "Modular NestJS RESTful APIs with MongoDB compound/text indexing, Redis caching/session management, and Docker/NGINX deployment.",
-      vi: "Hệ thống RESTful API kiến trúc modular với NestJS, tối ưu index MongoDB, Redis caching và triển khai Docker/NGINX ổn định.",
-    },
-    details: {
-      en: [
-        "Designed modular NestJS RESTful APIs with strict controller, service, and repository separation for long-term maintainability.",
-        "Built full article management modules covering CRUD, search, filtering, pagination, and strict data validation.",
-        "Optimized MongoDB query speed using compound indexes and text indexes; integrated Redis for caching and token/session state.",
-        "Containerized environments with Docker Compose and deployed production services behind NGINX with AWS S3 storage.",
-      ],
-      vi: [
-        "Thiết kế RESTful API bằng NestJS theo kiến trúc modular, tách bạch Controller – Service – Repository dễ mở rộng.",
-        "Phát triển module quản lý bài viết đầy đủ CRUD, tìm kiếm, lọc, phân trang và kiểm định dữ liệu.",
-        "Tối ưu truy vấn MongoDB bằng compound/text index; tích hợp Redis cho caching và quản lý session/token.",
-        "Chuẩn hóa môi trường bằng Docker Compose và triển khai production với Docker, NGINX và AWS S3.",
-      ],
-    },
-    tech: ["NestJS", "Next.js", "MongoDB", "Redis", "Docker", "NGINX", "AWS S3"],
-    metric: {
-      en: "2+ Years Production Stability",
-      vi: "Hơn 2 năm vận hành ổn định",
-    },
-    period: "08/2023 – 08/2025",
+    period: "08/2023 – Present",
     role: {
       en: "Fullstack Developer",
       vi: "Fullstack Developer",
@@ -594,12 +892,12 @@ export const SKILL_GROUPS: SkillGroup[] = [
       vi: "AI & Xử lý Dữ liệu",
     },
     items: [
-      "LLM APIs",
-      "AI Agent Workflows",
-      "RAG",
+      "LLM APIs & Ollama",
+      "AI Agent & Tool Calling",
+      "RAG & Citations",
       "VectorDB",
       "LangChain",
-      "Data Crawling & Mapping",
+      "Eval & Regression Gates",
     ],
   },
   {
@@ -614,7 +912,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
       "Python / FastAPI",
       "ExpressJS",
       "ASP.NET Core (C#)",
-      "RESTful APIs & HMAC/JWT Auth",
+      "RBAC & HMAC/JWT Auth",
     ],
   },
   {
@@ -635,15 +933,15 @@ export const SKILL_GROUPS: SkillGroup[] = [
   {
     id: "databases",
     title: {
-      en: "Databases & Caching",
-      vi: "Cơ sở dữ liệu & Caching",
+      en: "Databases & Queues",
+      vi: "Cơ sở dữ liệu & Hàng đợi",
     },
     items: [
       "PostgreSQL",
       "MongoDB",
-      "Redis",
+      "Redis & BullMQ",
       "Supabase",
-      "MSSQL",
+      "SQLite / MSSQL",
       "Prisma / TypeORM",
     ],
   },
