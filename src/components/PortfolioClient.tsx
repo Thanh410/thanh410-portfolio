@@ -1,12 +1,15 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
+import Image from "next/image";
 import {
   ArrowRight,
   Award,
   Briefcase,
   Check,
   ChevronDown,
+  ChevronLeft,
+  ChevronRight,
   Copy,
   Download,
   ExternalLink,
@@ -17,6 +20,7 @@ import {
   Lock,
   Mail,
   MapPin,
+  Maximize2,
   Menu,
   Sparkles,
   Terminal,
@@ -53,12 +57,25 @@ export function PortfolioClient() {
   const [locale, setLocale] = useState<Locale>("en");
   const [activeFilter, setActiveFilter] = useState<ProjectCategory>("all");
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
+  const [activeScreenshotIdx, setActiveScreenshotIdx] = useState(0);
+  const [lightboxOpen, setLightboxOpen] = useState(false);
   const [cvMenuOpen, setCvMenuOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
 
   const cvMenuRef = useRef<HTMLDivElement>(null);
   const t = UI_TEXT[locale];
+
+  const openProjectModal = (project: ProjectItem) => {
+    setSelectedProject(project);
+    setActiveScreenshotIdx(0);
+    setLightboxOpen(false);
+  };
+
+  const closeProjectModal = () => {
+    setLightboxOpen(false);
+    setSelectedProject(null);
+  };
 
   useEffect(() => {
     function handleOutsideClick(event: MouseEvent) {
@@ -68,9 +85,20 @@ export function PortfolioClient() {
     }
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") {
+        if (lightboxOpen) {
+          setLightboxOpen(false);
+          return;
+        }
         setSelectedProject(null);
         setCvMenuOpen(false);
         setMobileMenuOpen(false);
+      } else if (lightboxOpen && selectedProject?.screenshots?.length) {
+        const count = selectedProject.screenshots.length;
+        if (event.key === "ArrowRight") {
+          setActiveScreenshotIdx((idx) => (idx + 1) % count);
+        } else if (event.key === "ArrowLeft") {
+          setActiveScreenshotIdx((idx) => (idx - 1 + count) % count);
+        }
       }
     }
     document.addEventListener("mousedown", handleOutsideClick);
@@ -79,7 +107,7 @@ export function PortfolioClient() {
       document.removeEventListener("mousedown", handleOutsideClick);
       document.removeEventListener("keydown", handleKeyDown);
     };
-  }, []);
+  }, [lightboxOpen, selectedProject]);
 
   const filteredProjects =
     activeFilter === "all"
@@ -439,7 +467,7 @@ export function PortfolioClient() {
               {filteredProjects.map((project) => (
                 <article
                   key={project.id}
-                  onClick={() => setSelectedProject(project)}
+                  onClick={() => openProjectModal(project)}
                   className="group flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-6 shadow-[0_8px_24px_-12px_rgba(15,23,42,0.08)] transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-[0_16px_36px_-14px_rgba(37,99,235,0.18)] cursor-pointer"
                 >
                   <div>
@@ -877,145 +905,320 @@ export function PortfolioClient() {
       </footer>
 
       {/* Project Detail Modal */}
-      {selectedProject && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4 backdrop-blur-xs"
-          onClick={() => setSelectedProject(null)}
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="project-modal-title"
-        >
-          <div
-            className="max-h-[88vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl sm:p-7"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex items-start justify-between gap-4">
-              <div>
-                <span
-                  className={`inline-flex rounded-full px-3 py-1 text-[11px] font-semibold ${getBadgeStyle(
-                    selectedProject.badgeColor
-                  )}`}
-                >
-                  {selectedProject.badge[locale]}
-                </span>
-                <h3
-                  id="project-modal-title"
-                  className="mt-3 text-xl font-extrabold tracking-tight text-slate-900"
-                >
-                  {selectedProject.title}
-                </h3>
-              </div>
-              <button
-                type="button"
-                onClick={() => setSelectedProject(null)}
-                aria-label={t.projects.close}
-                className="rounded-lg border border-slate-200 p-2 text-slate-500 transition-colors hover:bg-slate-50 hover:text-slate-900 cursor-pointer"
+      {selectedProject && (() => {
+        const screenshots = selectedProject.screenshots ?? [];
+        const hasScreenshots = screenshots.length > 0;
+        const safeScreenshotIdx =
+          hasScreenshots && activeScreenshotIdx < screenshots.length
+            ? activeScreenshotIdx
+            : 0;
+        const activeScreenshot = hasScreenshots
+          ? screenshots[safeScreenshotIdx]
+          : null;
+
+        return (
+          <>
+            <div
+              className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4 backdrop-blur-xs"
+              onClick={closeProjectModal}
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="project-modal-title"
+            >
+              <div
+                className={`max-h-[88vh] w-full overflow-y-auto rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl sm:p-7 ${
+                  hasScreenshots ? "max-w-3xl" : "max-w-2xl"
+                }`}
+                onClick={(e) => e.stopPropagation()}
               >
-                <X className="h-4 w-4" />
-              </button>
-            </div>
-
-            <div className="mt-4 flex flex-wrap gap-4 border-y border-slate-100 py-3 text-xs text-slate-600">
-              <div>
-                <span className="font-mono text-slate-400">{t.projects.modalRole}: </span>
-                <span className="font-semibold text-slate-800">
-                  {selectedProject.role[locale]}
-                </span>
-              </div>
-              <div>
-                <span className="font-mono text-slate-400">{t.projects.modalPeriod}: </span>
-                <span className="font-semibold text-slate-800">
-                  {selectedProject.period}
-                </span>
-              </div>
-              <div>
-                <span className="font-mono text-slate-400">{t.projects.modalAccess}: </span>
-                <span className="font-semibold text-slate-800">
-                  {selectedProject.access === "public"
-                    ? t.projects.accessPublic
-                    : t.projects.accessPrivate}
-                </span>
-              </div>
-            </div>
-
-            <div className="mt-5">
-              <h4 className="font-mono text-xs font-semibold uppercase tracking-wider text-blue-600">
-                {t.projects.modalProblem}
-              </h4>
-              <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                {selectedProject.problem[locale]}
-              </p>
-            </div>
-
-            <div className="mt-5">
-              <h4 className="font-mono text-xs font-semibold uppercase tracking-wider text-blue-600">
-                {t.projects.modalArchitecture}
-              </h4>
-              <div className="mt-2.5">
-                <ArchitectureBlueprint steps={selectedProject.architecture} />
-              </div>
-            </div>
-
-            <div className="mt-5">
-              <h4 className="font-mono text-xs font-semibold uppercase tracking-wider text-blue-600">
-                {t.projects.modalHighlights}
-              </h4>
-              <ul className="mt-3 space-y-2.5 text-sm leading-relaxed text-slate-700">
-                {selectedProject.details[locale].map((detail, idx) => (
-                  <li key={idx} className="flex items-start gap-2.5">
-                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-blue-600" />
-                    <span>{detail}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="mt-6 flex flex-wrap items-end justify-between gap-4">
-              <div>
-                <h4 className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-500">
-                  {t.projects.modalStack}
-                </h4>
-                <div className="mt-2.5 flex flex-wrap gap-1.5">
-                  {selectedProject.tech.map((tech) => (
+                <div className="flex items-start justify-between gap-4">
+                  <div>
                     <span
-                      key={tech}
-                      className="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 font-mono text-xs font-medium text-slate-700"
+                      className={`inline-flex rounded-full px-3 py-1 text-[11px] font-semibold ${getBadgeStyle(
+                        selectedProject.badgeColor
+                      )}`}
                     >
-                      {tech}
+                      {selectedProject.badge[locale]}
                     </span>
-                  ))}
+                    <h3
+                      id="project-modal-title"
+                      className="mt-3 text-xl font-extrabold tracking-tight text-slate-900"
+                    >
+                      {selectedProject.title}
+                    </h3>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={closeProjectModal}
+                    aria-label={t.projects.close}
+                    className="rounded-lg border border-slate-200 p-2 text-slate-500 transition-colors hover:bg-slate-50 hover:text-slate-900 cursor-pointer"
+                  >
+                    <X className="h-4 w-4" />
+                  </button>
+                </div>
+
+                <div className="mt-4 flex flex-wrap gap-4 border-y border-slate-100 py-3 text-xs text-slate-600">
+                  <div>
+                    <span className="font-mono text-slate-400">{t.projects.modalRole}: </span>
+                    <span className="font-semibold text-slate-800">
+                      {selectedProject.role[locale]}
+                    </span>
+                  </div>
+                  <div>
+                    <span className="font-mono text-slate-400">{t.projects.modalPeriod}: </span>
+                    <span className="font-semibold text-slate-800">
+                      {selectedProject.period}
+                    </span>
+                  </div>
+                  <div>
+                    <span className="font-mono text-slate-400">{t.projects.modalAccess}: </span>
+                    <span className="font-semibold text-slate-800">
+                      {selectedProject.access === "public"
+                        ? t.projects.accessPublic
+                        : t.projects.accessPrivate}
+                    </span>
+                  </div>
+                </div>
+
+                {activeScreenshot && (
+                  <div className="mt-5">
+                    <div className="flex items-center justify-between gap-2">
+                      <h4 className="font-mono text-xs font-semibold uppercase tracking-wider text-blue-600">
+                        {t.projects.modalScreenshots}
+                      </h4>
+                      <span className="font-mono text-[11px] text-slate-400">
+                        {safeScreenshotIdx + 1} / {screenshots.length}
+                      </span>
+                    </div>
+
+                    <div className="mt-2.5 overflow-hidden rounded-xl border border-slate-200/90 bg-slate-50 shadow-xs">
+                      <button
+                        type="button"
+                        onClick={() => setLightboxOpen(true)}
+                        aria-label={`${t.projects.expandScreenshot}: ${activeScreenshot.title[locale]}`}
+                        className="group relative block w-full overflow-hidden bg-white text-left cursor-zoom-in"
+                      >
+                        <Image
+                          src={activeScreenshot.src}
+                          alt={activeScreenshot.alt[locale]}
+                          width={1440}
+                          height={900}
+                          sizes="(max-width: 768px) 100vw, 720px"
+                          className="h-auto w-full object-cover transition-transform duration-300 group-hover:scale-[1.01]"
+                        />
+                        <span className="absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-lg border border-slate-200/90 bg-white/95 px-2.5 py-1 text-[11px] font-semibold text-slate-700 shadow-xs backdrop-blur-xs transition-colors group-hover:border-blue-300 group-hover:text-blue-600">
+                          <Maximize2 className="h-3 w-3" />
+                          <span>{t.projects.expandScreenshot}</span>
+                        </span>
+                      </button>
+
+                      <div className="border-t border-slate-200/80 bg-white px-4 py-3">
+                        <div className="font-mono text-xs font-bold text-slate-900">
+                          {activeScreenshot.title[locale]}
+                        </div>
+                        <p className="mt-1 text-xs leading-relaxed text-slate-600">
+                          {activeScreenshot.caption[locale]}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+                      {screenshots.map((shot, idx) => {
+                        const isActive = idx === safeScreenshotIdx;
+                        return (
+                          <button
+                            key={shot.src}
+                            type="button"
+                            onClick={() => setActiveScreenshotIdx(idx)}
+                            className={`group overflow-hidden rounded-xl border text-left transition-all cursor-pointer ${
+                              isActive
+                                ? "border-blue-500 bg-blue-50/40 ring-2 ring-blue-500/20"
+                                : "border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50/70"
+                            }`}
+                          >
+                            <div className="overflow-hidden border-b border-slate-200/70 bg-white">
+                              <Image
+                                src={shot.src}
+                                alt={shot.alt[locale]}
+                                width={1440}
+                                height={900}
+                                sizes="(max-width: 640px) 100vw, 220px"
+                                className="h-auto w-full object-cover"
+                              />
+                            </div>
+                            <div className="px-2.5 py-2">
+                              <div
+                                className={`truncate font-mono text-[11px] font-semibold ${
+                                  isActive
+                                    ? "text-blue-700"
+                                    : "text-slate-700 group-hover:text-slate-900"
+                                }`}
+                              >
+                                {shot.title[locale]}
+                              </div>
+                            </div>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
+
+                <div className="mt-5">
+                  <h4 className="font-mono text-xs font-semibold uppercase tracking-wider text-blue-600">
+                    {t.projects.modalProblem}
+                  </h4>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                    {selectedProject.problem[locale]}
+                  </p>
+                </div>
+
+                <div className="mt-5">
+                  <h4 className="font-mono text-xs font-semibold uppercase tracking-wider text-blue-600">
+                    {t.projects.modalArchitecture}
+                  </h4>
+                  <div className="mt-2.5">
+                    <ArchitectureBlueprint steps={selectedProject.architecture} />
+                  </div>
+                </div>
+
+                <div className="mt-5">
+                  <h4 className="font-mono text-xs font-semibold uppercase tracking-wider text-blue-600">
+                    {t.projects.modalHighlights}
+                  </h4>
+                  <ul className="mt-3 space-y-2.5 text-sm leading-relaxed text-slate-700">
+                    {selectedProject.details[locale].map((detail, idx) => (
+                      <li key={idx} className="flex items-start gap-2.5">
+                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-blue-600" />
+                        <span>{detail}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="mt-6 flex flex-wrap items-end justify-between gap-4">
+                  <div>
+                    <h4 className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-500">
+                      {t.projects.modalStack}
+                    </h4>
+                    <div className="mt-2.5 flex flex-wrap gap-1.5">
+                      {selectedProject.tech.map((tech) => (
+                        <span
+                          key={tech}
+                          className="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 font-mono text-xs font-medium text-slate-700"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    {selectedProject.demoUrl && (
+                      <a
+                        href={selectedProject.demoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-blue-700"
+                      >
+                        <span>{t.projects.liveDemo}</span>
+                        <ExternalLink className="h-3.5 w-3.5" />
+                      </a>
+                    )}
+                    {selectedProject.repoUrl && (
+                      <a
+                        href={selectedProject.repoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 rounded-xl bg-slate-900 px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-slate-800"
+                      >
+                        <GitHubIcon className="h-3.5 w-3.5" />
+                        <span>{t.projects.viewSource}</span>
+                        <ExternalLink className="h-3.5 w-3.5" />
+                      </a>
+                    )}
+                  </div>
                 </div>
               </div>
-
-              <div className="flex flex-wrap items-center gap-2.5">
-                {selectedProject.demoUrl && (
-                  <a
-                    href={selectedProject.demoUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-blue-700"
-                  >
-                    <span>{t.projects.liveDemo}</span>
-                    <ExternalLink className="h-3.5 w-3.5" />
-                  </a>
-                )}
-                {selectedProject.repoUrl && (
-                  <a
-                    href={selectedProject.repoUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-xl bg-slate-900 px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-slate-800"
-                  >
-                    <GitHubIcon className="h-3.5 w-3.5" />
-                    <span>{t.projects.viewSource}</span>
-                    <ExternalLink className="h-3.5 w-3.5" />
-                  </a>
-                )}
-              </div>
             </div>
-          </div>
-        </div>
-      )}
+
+            {lightboxOpen && activeScreenshot && (
+              <div
+                className="fixed inset-0 z-[60] flex items-center justify-center bg-slate-950/85 p-4 backdrop-blur-xs"
+                onClick={() => setLightboxOpen(false)}
+                role="dialog"
+                aria-modal="true"
+                aria-label={activeScreenshot.title[locale]}
+              >
+                <div
+                  className="relative flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-slate-700/80 bg-white shadow-2xl"
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  <div className="flex items-center justify-between gap-3 border-b border-slate-200 bg-slate-50 px-4 py-3">
+                    <div className="min-w-0">
+                      <div className="truncate font-mono text-xs font-bold text-slate-900">
+                        {activeScreenshot.title[locale]}
+                      </div>
+                      <p className="mt-0.5 line-clamp-2 text-xs text-slate-600">
+                        {activeScreenshot.caption[locale]}
+                      </p>
+                    </div>
+                    <div className="flex shrink-0 items-center gap-1.5">
+                      {screenshots.length > 1 && (
+                        <>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setActiveScreenshotIdx(
+                                (safeScreenshotIdx - 1 + screenshots.length) %
+                                  screenshots.length
+                              )
+                            }
+                            aria-label="Previous screenshot"
+                            className="rounded-lg border border-slate-200 bg-white p-1.5 text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 cursor-pointer"
+                          >
+                            <ChevronLeft className="h-4 w-4" />
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setActiveScreenshotIdx(
+                                (safeScreenshotIdx + 1) % screenshots.length
+                              )
+                            }
+                            aria-label="Next screenshot"
+                            className="rounded-lg border border-slate-200 bg-white p-1.5 text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 cursor-pointer"
+                          >
+                            <ChevronRight className="h-4 w-4" />
+                          </button>
+                        </>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => setLightboxOpen(false)}
+                        aria-label={t.projects.closeLightbox}
+                        className="rounded-lg border border-slate-200 bg-white p-1.5 text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 cursor-pointer"
+                      >
+                        <X className="h-4 w-4" />
+                      </button>
+                    </div>
+                  </div>
+                  <div className="overflow-auto bg-slate-100 p-2 sm:p-4">
+                    <Image
+                      src={activeScreenshot.src}
+                      alt={activeScreenshot.alt[locale]}
+                      width={1440}
+                      height={900}
+                      sizes="95vw"
+                      className="mx-auto h-auto max-h-[76vh] w-auto rounded-lg border border-slate-200 bg-white object-contain shadow-sm"
+                    />
+                  </div>
+                </div>
+              </div>
+            )}
+          </>
+        );
+      })()}
     </div>
   );
 }

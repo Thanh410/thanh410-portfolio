@@ -7,6 +7,22 @@ export interface ArchitectureStep {
   nodes: string[];
 }
 
+export interface ProjectScreenshot {
+  src: string;
+  alt: {
+    en: string;
+    vi: string;
+  };
+  title: {
+    en: string;
+    vi: string;
+  };
+  caption: {
+    en: string;
+    vi: string;
+  };
+}
+
 export interface ProjectItem {
   id: string;
   category: Exclude<ProjectCategory, "all">;
@@ -46,6 +62,7 @@ export interface ProjectItem {
     label: string;
     value: string;
   }[];
+  screenshots?: ProjectScreenshot[];
 }
 
 export interface EngineeringPillar {
@@ -194,6 +211,9 @@ export const UI_TEXT = {
       modalRole: "Role",
       modalPeriod: "Timeline",
       modalAccess: "Visibility",
+      modalScreenshots: "Live Interface Screenshots",
+      expandScreenshot: "Expand",
+      closeLightbox: "Close preview",
       modalProblem: "01 · Business Problem & Context",
       modalArchitecture: "02 · System Architecture Blueprint",
       modalHighlights: "03 · Key Engineering Decisions & Contributions",
@@ -271,6 +291,9 @@ export const UI_TEXT = {
       modalRole: "Vai trò",
       modalPeriod: "Thời gian",
       modalAccess: "Phạm vi",
+      modalScreenshots: "Ảnh chụp Giao diện Thực tế",
+      expandScreenshot: "Phóng to",
+      closeLightbox: "Đóng xem ảnh",
       modalProblem: "01 · Bài toán & Bối cảnh Nghiệp vụ",
       modalArchitecture: "02 · Sơ đồ Kiến trúc Hệ thống",
       modalHighlights: "03 · Quyết định Kỹ thuật & Đóng góp Chính",
@@ -370,51 +393,74 @@ export const PROJECTS: ProjectItem[] = [
     category: "automation",
     access: "public",
     badge: {
-      en: "AI Agent & RAG · Open Source",
-      vi: "AI Agent & RAG · Mã nguồn mở",
+      en: "AI Support Copilot · Open Source",
+      vi: "AI Support Copilot · Mã nguồn mở",
     },
     badgeColor: "indigo",
-    title: "AI Customer Support Agent & Grounded RAG",
+    title: "AI Support & Operations Copilot",
     summary: {
-      en: "Production-grade FastAPI & Next.js support workspace with schema-validated Tool Calling, multi-turn sessions, human handoff, grounded RAG citations, and an interactive X-Ray execution trace.",
-      vi: "Nền tảng CSKH AI bằng FastAPI & Next.js kết hợp Tool Calling theo schema, hội thoại đa lượt theo session, chuyển nhân viên (human handoff), RAG trích dẫn nguồn và X-Ray Inspector thời gian thực.",
+      en: "Minimalist SaaS Support Copilot built with FastAPI & Next.js featuring a 3-tab workspace (Chat with Business View / Engineer X-Ray, Human-in-the-Loop Inbox, Eval & Docs Observatory), 1-click multi-industry switching (E-Commerce, Healthcare Clinic, B2B SaaS), and a live Website Widget preview.",
+      vi: "Nền tảng Minimalist SaaS Support Copilot bằng FastAPI & Next.js với không gian làm việc 3 tab (Chat có Business View / Engineer X-Ray, Inbox duyệt Human-in-the-Loop, Eval & Docs Observatory), chuyển đổi nhanh 3 ngành hàng (E-Commerce, Healthcare Clinic, B2B SaaS) và Website Widget nhúng thực tế.",
     },
     problem: {
-      en: "Generic LLM chatbots hallucinate policies, leak internal errors, and fail to integrate safely with live order systems. Support teams need verifiable citations, strict refusal when evidence is missing, and seamless escalation to human agents.",
-      vi: "Các chatbot LLM thông thường dễ bịa đặt chính sách, rò rỉ lỗi nội bộ và khó tích hợp an toàn với dữ liệu đơn hàng. Đội ngũ CSKH cần câu trả lời có trích dẫn nguồn kiểm chứng được, biết từ chối khi thiếu dữ liệu và chuyển nhân viên kèm tóm tắt.",
+      en: "Generic LLM chatbots hallucinate policies, leak cross-tenant documents, and lack safe workflows for human agents to review escalations or catch prompt regressions. Operations teams need a calm business-facing copilot backed by verifiable RAG citations, HITL approval queues, and live cost/quality gates.",
+      vi: "Chatbot LLM thông thường dễ bịa đặt chính sách, rò rỉ tài liệu giữa các phiên và thiếu quy trình cho nhân viên duyệt phản hồi hay chặn suy giảm chất lượng prompt. Đội ngũ vận hành cần một copilot gọn nhẹ cho nghiệp vụ, đi kèm trích dẫn RAG kiểm chứng được, hàng đợi duyệt Human-in-the-Loop và cổng kiểm soát chi phí/chất lượng.",
     },
     architecture: [
       {
-        layer: "Client & X-Ray UI",
-        nodes: ["Next.js 16 (EN / VI)", "1-Click Guided Scenarios", "Live Execution Trace"],
+        layer: "3-Tab SaaS UI & Widget",
+        nodes: [
+          "Chat (Business / X-Ray + 3-Step)",
+          "Inbox (HITL AI Draft & Approve)",
+          "Eval & Docs + Website Widget",
+        ],
       },
       {
         layer: "FastAPI Security & Agent",
-        nodes: ["HMAC-SHA256 Bearer Auth", "Pydantic Tool Calling", "Human Handoff Engine"],
+        nodes: [
+          "HMAC-SHA256 Auth (owner_id)",
+          "3-Industry Context Switcher",
+          "Pydantic Tools & HITL Queue",
+        ],
       },
       {
-        layer: "RAG, Storage & Providers",
-        nodes: ["Streaming Upload (413 Guard)", "SQLite + Cosine Retrieval", "Mock / Gemini / OpenAI / Ollama"],
+        layer: "RAG, Eval & Providers",
+        nodes: [
+          "Scoped Upload (.txt/.md/.pdf)",
+          "Prompt v1 vs v2 & Eval Gate",
+          "SQLite · Mock / Ollama / Cloud",
+        ],
       },
     ],
     details: {
       en: [
-        "Built a 3-column Recruiter-Ready Next.js 16 UI (Guided Scenarios + Live Chat + X-Ray Execution Trace) supporting bilingual EN/VI and an interactive architecture modal.",
-        "Implemented schema-validated Tool Calling (order lookup, knowledge search, human escalation) with multi-turn SQLite session isolation and structured request logs.",
-        "Hardened security with server-issued HMAC-SHA256 signed Bearer principal tokens (anti-spoofing), streaming 10MB upload limits (HTTP 413), and sanitized error responses.",
-        "Verified with 46/46 pytest tests (0 warnings), a 15-case regression-gated RAG eval suite (100% Recall@3, Citation Accuracy & Refusal Rate), and local Ollama + Docker support.",
+        "Built a 3-Tab Minimalist SaaS UI (bilingual EN/VI): Chat with a 3-step guided flow plus a calm Business View default and toggleable Engineer X-Ray trace (HMAC Auth, Tool JSON, RAG similarity); Inbox for Human-in-the-Loop review of editable AI Draft Replies with atomic Approve & Send / Resolve; and Eval & Docs for Prompt v1 vs v2 benchmarks, Latency/Token/Cost Observatory, Regression Gate simulation, and real .txt/.md/.pdf uploads scoped by owner_id.",
+        "Added a 1-Click Multi-Industry Switcher (E-Commerce · Healthcare Clinic · B2B SaaS) switching domain records and policies live, plus an embeddable Website Widget Preview chat bubble calling the same authenticated session API.",
+        "Hardened security with server-issued HMAC-SHA256 Bearer tokens, strict principal-scoped owner_id isolation across documents/sessions/handoffs, streaming 2MB upload limits (HTTP 413), and atomic HTTP 409 concurrency guards on HITL approvals.",
+        "Verified with 62/62 automated pytest tests (0 warnings) and a 15-case regression-gated RAG eval suite achieving 100% Recall@3, 100% Citation Accuracy, and 100% Out-of-Scope Refusal ($0.0911/1K chats GPT-4o-mini reference · $0.00 on Local Ollama).",
       ],
       vi: [
-        "Thiết kế giao diện Next.js 16 3 cột trực quan (Kịch bản 1-Click + Live Chat + Live X-Ray Execution Trace), hỗ trợ song ngữ EN/VI và modal sơ đồ kiến trúc.",
-        "Triển khai Tool Calling có Pydantic schema (tra cứu đơn hàng, tìm tài liệu, chuyển nhân viên) kèm tách biệt phiên đa lượt trên SQLite và structured logs.",
-        "Tăng cường bảo mật bằng Server-issued HMAC-SHA256 Signed Bearer Token chống giả mạo, giới hạn upload streaming 10MB (HTTP 413) và ẩn chi tiết lỗi nội bộ.",
-        "Kiểm chứng độc lập đạt 46/46 pytest pass (0 warnings), bộ đánh giá RAG 15 ca đạt 100% Recall@3, Citation Accuracy & Refusal Rate, hỗ trợ chạy cả Ollama local và Docker.",
+        "Thiết kế giao diện Minimalist SaaS 3 tab (song ngữ EN/VI): Chat tích hợp gợi ý quy trình 3 bước, mặc định chế độ Business View gọn nhẹ và nút bật Engineer X-Ray soi HMAC Auth, Tool JSON, điểm RAG Similarity; Inbox hỗ trợ Human-in-the-Loop duyệt AI Draft Reply với nút Approve & Send / Resolve; và Eval & Docs so sánh Prompt v1 vs v2, đo Latency/Token/Cost Observatory, mô phỏng Regression Gate và upload thật file .txt/.md/.pdf cô lập theo owner_id.",
+        "Tích hợp Multi-Industry Switcher (1-Click) chuyển đổi nhanh 3 ngành hàng (E-Commerce · Healthcare Clinic · B2B SaaS) cùng Website Widget Preview dạng bong bóng chat nhúng website thực tế dùng chung session API đã xác thực.",
+        "Tăng cường bảo mật bằng HMAC-SHA256 Signed Bearer Token cấp từ server, cô lập dữ liệu nghiêm ngặt theo owner_id trên tài liệu/phiên chat/ticket handoff, giới hạn upload streaming 2MB (HTTP 413) và bảo vệ chống duyệt trùng HITL bằng cơ chế atomic (HTTP 409).",
+        "Kiểm chứng độc lập đạt 62/62 pytest tests (0 warnings) và bộ đánh giá RAG 15 ca đạt 100% Recall@3, 100% Citation Accuracy và 100% Refusal Rate ($0.0911/1K chat tham chiếu GPT-4o-mini · $0.00 khi chạy Ollama local).",
       ],
     },
-    tech: ["Python", "FastAPI", "Next.js 16", "RAG", "SQLite", "Ollama", "HMAC Auth", "Docker", "pytest"],
+    tech: [
+      "Python",
+      "FastAPI",
+      "Next.js 16",
+      "RAG",
+      "HITL Inbox",
+      "Eval Gate",
+      "SQLite",
+      "Ollama",
+      "HMAC Auth",
+      "pytest",
+    ],
     metric: {
-      en: "46/46 Pytest · Recall@3 100% · Live X-Ray Demo",
-      vi: "46/46 Pytest · Recall@3 100% · Live X-Ray Demo",
+      en: "62/62 Pytest · Recall@3 100% · Live Copilot Demo",
+      vi: "62/62 Pytest · Recall@3 100% · Live Copilot Demo",
     },
     period: "12/2026 · Featured Case Study",
     role: {
@@ -424,10 +470,57 @@ export const PROJECTS: ProjectItem[] = [
     repoUrl: "https://github.com/Thanh410/ai-support-agent-rag",
     demoUrl: "https://ai-support-agent-rag.vercel.app",
     benchmarks: [
-      { label: "Pytest", value: "46/46 PASS" },
+      { label: "Pytest", value: "62/62 PASS" },
       { label: "Recall@3", value: "100%" },
       { label: "Citation", value: "100%" },
       { label: "Refusal", value: "100%" },
+    ],
+    screenshots: [
+      {
+        src: "/images/projects/ai-support-copilot/chat-minimal.png",
+        alt: {
+          en: "Support Copilot Chat workspace with 3-step guided flow, grounded RAG citations, industry switcher, and X-Ray / Widget toggles",
+          vi: "Giao diện tab Chat của Support Copilot với gợi ý quy trình 3 bước, trích dẫn RAG có nguồn, chuyển ngành hàng và nút bật X-Ray / Widget",
+        },
+        title: {
+          en: "01 · Chat (Business View & X-Ray)",
+          vi: "01 · Chat (Business View & X-Ray)",
+        },
+        caption: {
+          en: "Minimalist light-mode Chat tab featuring the 1-click Multi-Industry Switcher (E-Commerce · Healthcare Clinic · B2B SaaS), 3-step guided flow, verifiable policy citations, toggleable Engineer X-Ray trace, and floating Website Widget preview.",
+          vi: "Tab Chat giao diện tối giản tích hợp chuyển đổi 1-Click 3 ngành hàng (E-Commerce · Healthcare Clinic · B2B SaaS), gợi ý quy trình 3 bước, trích dẫn chính sách kiểm chứng được, nút bật Engineer X-Ray và bong bóng Website Widget.",
+        },
+      },
+      {
+        src: "/images/projects/ai-support-copilot/support-inbox.png",
+        alt: {
+          en: "Support Inbox Human-in-the-Loop queue showing escalated conversation, editable AI Draft Reply, and Approve & Send controls",
+          vi: "Tab Support Inbox (Human-in-the-Loop) hiển thị hội thoại chuyển nhân viên, bản nháp AI Draft Reply và nút Approve & Send",
+        },
+        title: {
+          en: "02 · Support Inbox (HITL Queue)",
+          vi: "02 · Support Inbox (Duyệt HITL)",
+        },
+        caption: {
+          en: "Escalated conversations auto-generate an editable AI Draft Reply grounded in cited policies. Human agents review the full context and click Approve & Send to push a specialist reply straight into the live chat, or Resolve.",
+          vi: "Hội thoại chuyển nhân viên tự động sinh bản nháp AI Draft Reply bám sát tài liệu trích dẫn. Chuyên viên kiểm tra toàn bộ ngữ cảnh rồi bấm Approve & Send để đẩy phản hồi vào chat hoặc Resolve.",
+        },
+      },
+      {
+        src: "/images/projects/ai-support-copilot/eval-and-docs.png",
+        alt: {
+          en: "Eval & Docs tab displaying Prompt v1 vs v2 comparison, cost observatory, Simulate Bad Prompt gate, and drag-and-drop Knowledge Base upload",
+          vi: "Tab Eval & Docs hiển thị bảng so sánh Prompt v1 vs v2, chi phí/độ trễ, mô phỏng chặn Regression Gate và khung upload Knowledge Base",
+        },
+        title: {
+          en: "03 · Eval & Docs Observatory",
+          vi: "03 · Eval & Docs Observatory",
+        },
+        caption: {
+          en: "Side-by-side Prompt v1 vs v2 latency & cost per 1K chats, 1-click Simulate Bad Prompt regression gate blocker, and real drag-and-drop .txt/.md/.pdf Knowledge Base upload isolated by owner_id.",
+          vi: "So sánh trực tiếp Prompt v1 vs v2 theo độ trễ và chi phí mỗi 1K chat, nút mô phỏng chặn Regression Gate 1-click và khu vực tải lên thật file .txt/.md/.pdf cô lập theo owner_id.",
+        },
+      },
     ],
   },
   {
